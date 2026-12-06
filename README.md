@@ -1,46 +1,29 @@
-# Astro Starter Kit: Basics
+# Tienda Austro
 
-```sh
-npm create astro@latest -- --template basics
-```
+**Estudiante:** Abigail Cuzco
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Descripción del proyecto
 
-## 🚀 Project Structure
+Tienda Austro es una tienda virtual dedicada a mostrar y ofrecer productos artesanales de la región, destacando la cultura y tradición mediante un catálogo digital.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Tecnologías utilizadas
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+- Astro
+- HTML
+- CSS
+- JavaScript
+- Git y GitHub
+- Vercel
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Catálogo de productos
 
-## 🧞 Commands
+La página cuenta con un catálogo de 9 productos artesanales, organizados en diferentes categorías.
 
-All commands are run from the root of the project, from a terminal:
+## Enlaces del proyecto
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+- **Repositorio GitHub:** https://github.com/Abi115-dev/tienda-austro
+- **Página publicada:** https://tienda-austro-eta.vercel.app/
 
-## 👀 Want to learn more?
+## Captura del catálogo
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Agregar aquí una captura de pantalla del catálogo de Tienda Austro.
