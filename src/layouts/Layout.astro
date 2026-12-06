@@ -1,23 +1,57 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+
+---
+import Header from "../components/Header.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tienda Austro</title>
+</head>
+
+<body>
+  <div class="barra-superior">
+    <Header />
+    <Navbar />
+  </div>
+
+  <slot />
+
+  <Footer />
+</body>
 </html>
 
 <style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fffaf3;
+  }
+
+  .barra-superior {
+    background: #302720;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 9%;
+    width: 100%;
+  }
+
+  @media (max-width: 600px) {
+    .barra-superior {
+      flex-direction: column;
+      gap: 12px;
+    }
+  }
 </style>
