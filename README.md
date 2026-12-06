@@ -26,4 +26,4 @@ La página cuenta con un catálogo de 9 productos artesanales, organizados en di
 
 ## Captura del catálogo
 
-Agregar aquí una captura de pantalla del catálogo de Tienda Austro.
+![Catálogo de Tienda Austro](public/img/catalogo.png)
