@@ -3,7 +3,7 @@
 const { producto } = Astro.props;
 ---
 
-<article class="tarjeta">
+<article class="tarjeta" data-categoria={producto.categoria}>
   {producto.imagen ? (
     <img src={producto.imagen} alt={producto.nombre} />
   ) : (
@@ -14,9 +14,7 @@ const { producto } = Astro.props;
 
   <div class="contenido">
     <span class="categoria">{producto.categoria}</span>
-
     <h3>{producto.nombre}</h3>
-
     <p>{producto.descripcion}</p>
 
     <div class="pie">
@@ -44,13 +42,13 @@ const { producto } = Astro.props;
     width: 100%;
     height: 200px;
     object-fit: cover;
-    display: flex;
-    align-items: center;
-    justify-content: center;
   }
 
   .imagen-placeholder {
     background: #f4e8d2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .imagen-placeholder span {

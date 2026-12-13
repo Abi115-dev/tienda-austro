@@ -1,0 +1,273 @@
+
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout>
+  <main class="contacto">
+
+    <section class="banner">
+      <div>
+        <h1>Contáctanos</h1>
+        <p>Estamos aquí para ayudarte</p>
+      </div>
+      <span class="icono">☏</span>
+    </section>
+
+    <div class="contenido">
+
+      <section class="formulario">
+        <h2>✉ Escríbenos</h2>
+        <p>Completa el formulario y te responderemos pronto.</p>
+
+        <form>
+          <input type="text" placeholder="Nombre" required />
+          <input type="email" placeholder="Correo electrónico" required />
+
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" placeholder="Escribe tu mensaje..." required></textarea>
+
+          <button type="submit">➤ Enviar mensaje</button>
+        </form>
+      </section>
+
+      <section class="preguntas">
+        <h2>Preguntas frecuentes</h2>
+
+        <details>
+          <summary>¿Cómo puedo realizar una compra?</summary>
+          <p>Puedes visitar nuestro catálogo y elegir los productos que más te gusten.</p>
+        </details>
+
+        <details>
+          <summary>¿Realizan envíos?</summary>
+          <p>Consulta con nuestro equipo para conocer las opciones de entrega disponibles.</p>
+        </details>
+
+        <details>
+          <summary>¿Los productos son artesanales?</summary>
+          <p>Sí, ofrecemos productos elaborados por artesanos de nuestra región.</p>
+        </details>
+      </section>
+
+      <aside class="informacion">
+
+        <div class="dato">
+          <span>◷</span>
+          <h3>Horario</h3>
+          <p>Lunes a viernes</p>
+          <p>9:00 AM - 6:00 PM</p>
+        </div>
+
+        <div class="dato">
+          <span>⌖</span>
+          <h3>Ubicación</h3>
+          <p>Cuenca, Ecuador</p>
+        </div>
+
+        <div class="dato redes">
+          <h3>Síguenos</h3>
+          <p>◎　f　♪</p>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .contacto {
+    width: 100%;
+    background: #f8f1e8;
+    color: #40271e;
+  }
+
+  .banner {
+    background: linear-gradient(120deg, #51251f, #682e2c);
+    color: #fffaf3;
+    min-height: 130px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 25px;
+  }
+
+  .banner h1 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    margin: 0 0 5px;
+  }
+
+  .banner p {
+    margin: 0;
+  }
+
+  .icono {
+    position: absolute;
+    right: 9%;
+    font-size: 65px;
+  }
+
+  .contenido {
+    width: 86%;
+    max-width: 1200px;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: 2fr 1.1fr;
+    grid-template-areas:
+      "formulario informacion"
+      "preguntas informacion";
+    gap: 20px;
+  }
+
+  .formulario {
+    grid-area: formulario;
+    background: #fffaf4;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px #00000010;
+  }
+
+  .formulario h2,
+  .preguntas h2 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    margin: 0 0 8px;
+  }
+
+  .formulario p {
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #eadfd2;
+    border-radius: 10px;
+    background: #f8f1e8;
+    font-family: Arial, sans-serif;
+  }
+
+  textarea {
+    min-height: 80px;
+    resize: vertical;
+  }
+
+  form label {
+    font-size: 13px;
+  }
+
+  button {
+    background: #582722;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  .preguntas {
+    grid-area: preguntas;
+    background: #fffaf4;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px #00000010;
+  }
+
+  details {
+    padding: 12px 5px;
+    border-bottom: 1px solid #eadfd2;
+    font-size: 14px;
+  }
+
+  summary {
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  .informacion {
+    grid-area: informacion;
+    background: #f5ecdf;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .dato {
+    padding: 15px 5px;
+    border-bottom: 1px solid #e6d8c8;
+  }
+
+  .dato span {
+    font-size: 30px;
+    color: #582722;
+  }
+
+  .dato h3 {
+    font-family: Georgia, serif;
+    margin: 8px 0;
+  }
+
+  .dato p {
+    font-size: 13px;
+    margin: 5px;
+  }
+
+  .redes {
+    border-bottom: none;
+  }
+
+  @media (max-width: 600px) {
+    .banner h1 {
+      font-size: 28px;
+    }
+
+    .icono {
+      display: none;
+    }
+
+    .contenido {
+      width: 92%;
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "formulario"
+        "preguntas"
+        "informacion";
+    }
+
+    .contenido {
+  min-width: 0;
+}
+
+.formulario,
+.preguntas,
+.informacion {
+  min-width: 0;
+}
+
+input,
+textarea,
+button {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+    .formulario,
+    .preguntas,
+    .informacion {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+</style>

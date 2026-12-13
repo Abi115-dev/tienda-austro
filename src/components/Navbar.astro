@@ -1,8 +1,8 @@
 
 <nav class="navbar">
   <a href="/">Inicio</a>
-  <a href="/#catalogo">Productos</a>
-  <a href="/nosotros">Nosotros</a>
+  <a href="/productos">Productos</a>
+  <a href="/contacto">Contacto</a>
 </nav>
 
 <style>
@@ -18,9 +18,18 @@
     font-size: 13px;
     padding: 8px 13px;
     border-radius: 20px;
+    transition: background 0.3s;
   }
 
   .navbar a:hover {
     background: #ba482f;
+  }
+
+  @media (max-width: 600px) {
+    .navbar {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
   }
 </style>

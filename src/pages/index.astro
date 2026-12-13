@@ -3,19 +3,20 @@
 import Layout from "../layouts/Layout.astro";
 import Welcome from "../components/Welcome.astro";
 import ProductGrid from "../components/ProductGrid.astro";
-import productos from "../Data/Productos.js";
+import Artesanos from "../components/secciones/Artesanos.astro";
 ---
 
 <Layout>
-  <main class="principal">
-    <Welcome cantidad={productos.length} />
-    <ProductGrid />
-  </main>
+  <div class="principal">
+    <Welcome />
+    <ProductGrid destacados={true} />
+    <Artesanos />
+  </div>
 </Layout>
 
 <style>
   .principal {
-    width: 86%;
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
   }

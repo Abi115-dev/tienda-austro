@@ -2,11 +2,46 @@
 ---
 import ProductCard from "./ProductCard.astro";
 import productos from "../Data/Productos.js";
+
+const { destacados = false } = Astro.props;
+
+const listaProductos = destacados
+  ? productos.slice(0, 3)
+  : productos;
+
+const categorias = [
+  "Todos",
+  "Sombreros",
+  "Cerámica",
+  "Joyería",
+  "Textiles",
+  "Accesorios",
+  "Decoración"
+];
 ---
 
-<section class="catalogo" id="catalogo">
+<section
+  class:list={["catalogo", { "solo-destacados": destacados }]}
+  id="catalogo"
+>
+  {!destacados && (
+    <aside class="categorias">
+      <h2>☷ Categorías</h2>
+
+      {categorias.map((categoria, index) => (
+        <button
+          type="button"
+          class:list={["categoria-btn", { activa: index === 0 }]}
+          data-categoria={categoria}
+        >
+          {categoria}
+        </button>
+      ))}
+    </aside>
+  )}
+
   <div class="productos">
-    {productos.map((producto) => (
+    {listaProductos.map((producto) => (
       <ProductCard producto={producto} />
     ))}
   </div>
@@ -14,17 +49,78 @@ import productos from "../Data/Productos.js";
 
 <style>
   .catalogo {
-    padding-bottom: 30px;
+    display: grid;
+    grid-template-columns: 165px minmax(0, 1fr);
+    gap: 20px;
+    max-width: 1120px;
+    margin: 25px auto;
+    padding: 0 15px;
+    align-items: start;
+  }
+
+  .catalogo.solo-destacados {
+    display: block;
+    max-width: 1120px;
+  }
+
+  .categorias {
+    background: #f4eadb;
+    padding: 18px 15px;
+    border-radius: 14px;
+  }
+
+  .categorias h2 {
+    font-size: 17px;
+    margin: 0 0 12px;
+    color: #302720;
+  }
+
+  .categoria-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    padding: 12px 10px;
+    border-radius: 9px;
+    font-size: 14px;
+    color: #302720;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .categoria-btn:hover,
+  .categoria-btn.activa {
+    background: #78463c;
+    color: white;
   }
 
   .productos {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    width: 100%;
+    gap: 18px;
+    min-width: 0;
   }
 
-  @media (max-width: 700px) {
+  /* Este estilo alcanza las tarjetas de ProductCard.astro */
+  :global(.tarjeta.oculto) {
+    display: none !important;
+  }
+
+  @media (max-width: 750px) {
+    .catalogo {
+      grid-template-columns: 1fr;
+    }
+
+    .categorias {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .categorias h2 {
+      grid-column: 1 / -1;
+    }
+
     .productos {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -36,3 +132,39 @@ import productos from "../Data/Productos.js";
     }
   }
 </style>
+
+<script>
+  const botones = document.querySelectorAll(".categoria-btn");
+
+  botones.forEach((boton) => {
+    boton.addEventListener("click", () => {
+      const catalogo = boton.closest(".catalogo");
+
+      if (!catalogo) return;
+
+      const categoriaSeleccionada = (
+        boton.getAttribute("data-categoria") || ""
+      ).trim().toLowerCase();
+
+      const tarjetas = catalogo.querySelectorAll(".tarjeta");
+
+      catalogo.querySelectorAll(".categoria-btn").forEach((elemento) => {
+        elemento.classList.remove("activa");
+      });
+
+      boton.classList.add("activa");
+
+      tarjetas.forEach((tarjeta) => {
+        const categoriaProducto = (
+          tarjeta.getAttribute("data-categoria") || ""
+        ).trim().toLowerCase();
+
+        const mostrar =
+          categoriaSeleccionada === "todos" ||
+          categoriaProducto === categoriaSeleccionada;
+
+        tarjeta.classList.toggle("oculto", !mostrar);
+      });
+    });
+  });
+</script>

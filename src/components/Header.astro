@@ -1,15 +1,26 @@
 
+---
+import Navbar from "./Navbar.astro";
+---
+
 <header class="header">
   <a href="/" class="marca">
     <span class="logo">♧</span>
     <span>Tienda Austro</span>
   </a>
+
+  <Navbar />
 </header>
 
 <style>
   .header {
     display: flex;
+    justify-content: space-between;
     align-items: center;
+    padding: 18px 6%;
+    background: #2b211a;
+    flex-wrap: wrap;
+    gap: 15px;
   }
 
   .marca {
@@ -19,12 +30,18 @@
     color: white;
     text-decoration: none;
     font-weight: bold;
-    font-size: 17px;
+    font-size: 20px;
   }
 
   .logo {
     background: #ba482f;
     border-radius: 6px;
     padding: 5px 9px;
+  }
+
+  @media (max-width: 600px) {
+    .header {
+      justify-content: center;
+    }
   }
 </style>

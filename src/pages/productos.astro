@@ -1,0 +1,32 @@
+
+---
+import Layout from "../layouts/Layout.astro";
+import ProductGrid from "../components/ProductGrid.astro";
+---
+
+<Layout>
+  <section class="encabezado">
+    <h1>Nuestro catálogo</h1>
+    <p>Descubre los productos artesanales de nuestra región.</p>
+  </section>
+
+  <ProductGrid />
+</Layout>
+
+<style>
+  .encabezado {
+    background: #642d28;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+  }
+
+  .encabezado h1 {
+    margin: 0 0 8px;
+    font-size: 32px;
+  }
+
+  .encabezado p {
+    margin: 0;
+  }
+</style>

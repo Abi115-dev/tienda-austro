@@ -1,8 +1,9 @@
 
 ---
 import Header from "../components/Header.astro";
-import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
+
+const { title = "Tienda Austro" } = Astro.props;
 ---
 
 <!DOCTYPE html>
@@ -10,16 +11,15 @@ import Footer from "../components/Footer.astro";
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tienda Austro</title>
+  <title>{title}</title>
 </head>
 
 <body>
-  <div class="barra-superior">
-    <Header />
-    <Navbar />
-  </div>
+  <Header />
 
-  <slot />
+  <main>
+    <slot />
+  </main>
 
   <Footer />
 </body>
@@ -30,28 +30,14 @@ import Footer from "../components/Footer.astro";
     box-sizing: border-box;
   }
 
-  html,
   body {
     margin: 0;
-    padding: 0;
-    width: 100%;
-    font-family: Arial, Helvetica, sans-serif;
-    background: #fffaf3;
+    font-family: Arial, sans-serif;
+    background: #f8f1e8;
+    color: #38231b;
   }
 
-  .barra-superior {
-    background: #302720;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 9%;
-    width: 100%;
-  }
-
-  @media (max-width: 600px) {
-    .barra-superior {
-      flex-direction: column;
-      gap: 12px;
-    }
+  main {
+    min-height: 70vh;
   }
 </style>

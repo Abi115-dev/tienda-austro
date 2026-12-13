@@ -1,0 +1,79 @@
+
+---
+const talleres = [
+  {
+    nombre: "Taller de Sombreros",
+    ciudad: "Cuenca",
+    especialidad: "Sombreros de paja toquilla"
+  },
+  {
+    nombre: "Cerámica Artesanal",
+    ciudad: "Chordeleg",
+    especialidad: "Jarrones y decoración"
+  },
+  {
+    nombre: "Taller de Joyería",
+    ciudad: "Gualaceo",
+    especialidad: "Joyas y accesorios"
+  }
+];
+---
+
+<section class="artesanos" id="artesanos">
+  <h2>Nuestros artesanos</h2>
+  <p class="descripcion">
+    Conoce a las personas que mantienen viva nuestra cultura.
+  </p>
+
+  <div class="contenedor">
+    {talleres.map((taller) => (
+      <article class="tarjeta">
+        <h3>{taller.nombre}</h3>
+        <p><strong>Ciudad:</strong> {taller.ciudad}</p>
+        <p><strong>Especialidad:</strong> {taller.especialidad}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .artesanos {
+    padding: 50px 6%;
+    text-align: center;
+    background: #f3e8d9;
+  }
+
+  .artesanos h2 {
+    color: #713c32;
+    font-size: 30px;
+  }
+
+  .descripcion {
+    margin-bottom: 30px;
+  }
+
+  .contenedor {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: auto;
+  }
+
+  .tarjeta {
+    background: #fffaf4;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #00000015;
+  }
+
+  .tarjeta h3 {
+    color: #713c32;
+  }
+
+  @media (max-width: 600px) {
+    .contenedor {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
