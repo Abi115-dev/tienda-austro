@@ -1,0 +1,68 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Página no encontrada | Tienda Austro">
+  <main class="error-404">
+    <span class="codigo">404</span>
+    <h1>Ups, no encontramos esta página</h1>
+    <p>La ruta que buscas no existe o fue movida.</p>
+    <div class="acciones">
+      <a href="/" class="btn-principal">Volver al inicio</a>
+      <a href="/productos" class="btn-secundario">Ver catálogo</a>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .error-404 {
+    max-width: 600px;
+    margin: 4rem auto;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  .codigo {
+    display: block;
+    font-size: 5rem;
+    font-weight: 800;
+    color: #a04020;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  h1 {
+    color: #3a2318;
+    margin-bottom: 0.6rem;
+  }
+  p {
+    color: #6b5344;
+    margin-bottom: 2rem;
+  }
+  .acciones {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn-principal {
+    background: #5c2a1d;
+    color: #fff;
+    text-decoration: none;
+    padding: 0.7rem 1.4rem;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  .btn-principal:hover {
+    background: #a04020;
+  }
+  .btn-secundario {
+    background: #f5ebe0;
+    color: #3a2318;
+    text-decoration: none;
+    padding: 0.7rem 1.4rem;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  .btn-secundario:hover {
+    background: #e6d5c3;
+  }
+</style>

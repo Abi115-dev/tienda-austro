@@ -1,8 +1,9 @@
-const productos = [
+export const productos = [
   {
     id: 1,
     nombre: "Sombrero de paja toquilla",
     categoria: "Sombreros",
+    slugCategoria: "sombreros",
     precio: "45.00",
     imagen: "/img/sombrero.jpg",
     descripcion: "Tejido a mano en Sígsig. Fresco, liviano y enrollable.",
@@ -12,6 +13,7 @@ const productos = [
     id: 2,
     nombre: "Jarrón de cerámica",
     categoria: "Cerámica",
+    slugCategoria: "ceramica",
     precio: "28.50",
     imagen: "/img/jarron.jpg",
     descripcion: "Cerámica esmaltada con motivos cañaris, hecha en Cuenca.",
@@ -21,6 +23,7 @@ const productos = [
     id: 3,
     nombre: "Aretes de filigrana",
     categoria: "Joyería",
+    slugCategoria: "joyeria",
     precio: "35.00",
     imagen: "/img/aretes.jpg",
     descripcion: "Plata 950 trabajada hilo por hilo en Chordeleg.",
@@ -30,6 +33,7 @@ const productos = [
     id: 4,
     nombre: "Macana de Gualaceo",
     categoria: "Textiles",
+    slugCategoria: "textiles",
     precio: "60.00",
     imagen: "/img/macana.jpg",
     descripcion: "Chal tejido con la técnica ancestral del ikat.",
@@ -39,6 +43,7 @@ const productos = [
     id: 5,
     nombre: "Taza de barro",
     categoria: "Cerámica",
+    slugCategoria: "ceramica",
     precio: "8.75",
     imagen: "/img/taza.jpg",
     descripcion: "Ideal para el café de la mañana o un agua de pitimas.",
@@ -48,6 +53,7 @@ const productos = [
     id: 6,
     nombre: "Bolso de paja",
     categoria: "Accesorios",
+    slugCategoria: "accesorios",
     precio: "22.00",
     imagen: "/img/bolso.jpg",
     descripcion: "Bolso tejido, resistente y perfecto para el mercado.",
@@ -57,6 +63,7 @@ const productos = [
     id: 7,
     nombre: "Camino de mesa artesanal",
     categoria: "Textiles",
+    slugCategoria: "textiles",
     precio: "18.00",
     imagen: "/img/camino.jpg",
     descripcion: "Tejido artesanal que aporta tradición a tu hogar.",
@@ -66,6 +73,7 @@ const productos = [
     id: 8,
     nombre: "Llavero de tagua",
     categoria: "Accesorios",
+    slugCategoria: "accesorios",
     precio: "5.50",
     imagen: "/img/llavero.jpg",
     descripcion: "Pequeño accesorio elaborado con materiales naturales.",
@@ -75,11 +83,21 @@ const productos = [
     id: 9,
     nombre: "Figura decorativa de barro",
     categoria: "Decoración",
+    slugCategoria: "decoracion",
     precio: "15.00",
     imagen: "/img/figura.jpg",
     descripcion: "Pieza decorativa elaborada artesanalmente.",
     icono: "🏺"
   }
+];
+
+export const categorias = [
+  { nombre: "Sombreros", slug: "sombreros", icono: "👒" },
+  { nombre: "Cerámica", slug: "ceramica", icono: "🏺" },
+  { nombre: "Joyería", slug: "joyeria", icono: "💎" },
+  { nombre: "Textiles", slug: "textiles", icono: "🧣" },
+  { nombre: "Accesorios", slug: "accesorios", icono: "👜" },
+  { nombre: "Decoración", slug: "decoracion", icono: "🏺" }
 ];
 
 export default productos;

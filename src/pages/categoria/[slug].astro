@@ -1,0 +1,138 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Migas from "../../components/Migas.astro";
+import { productos, categorias } from "../../Data/Productos.js";
+
+export function getStaticPaths() {
+  return categorias.map((cat) => {
+    const productosFiltrados = productos.filter(
+      (p) => p.slugCategoria === cat.slug
+    );
+    return {
+      params: { slug: cat.slug },
+      props: { categoria: cat, productos: productosFiltrados },
+    };
+  });
+}
+
+const { categoria, productos: items } = Astro.props;
+---
+
+<Layout title={`${categoria.nombre} | Tienda Austro`}>
+  <main class="contenedor">
+    <Migas
+      pasos={[
+        { texto: "Inicio", href: "/" },
+        { texto: "Productos", href: "/productos" },
+        { texto: categoria.nombre, href: `/categoria/${categoria.slug}` },
+      ]}
+    />
+
+    <h1>{categoria.icono} {categoria.nombre}</h1>
+    <p class="subtitulo">
+      Mostrando {items.length} {items.length === 1 ? "producto" : "productos"} en esta categoría.
+    </p>
+
+    <div class="grid-productos">
+      {items.map((producto) => (
+        <article class="tarjeta">
+          <img src={producto.imagen} alt={producto.nombre} />
+          <div class="contenido">
+            <span class="etiqueta">{producto.categoria}</span>
+            <h2>{producto.nombre}</h2>
+            <p>{producto.descripcion}</p>
+            <div class="pie">
+              <span class="precio">${producto.precio}</span>
+              <a href={`/producto/${producto.id}`} class="btn-ver">
+                Ver detalle →
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .contenedor {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 3rem;
+  }
+  h1 {
+    color: #3a2318;
+    margin-bottom: 0.3rem;
+  }
+  .subtitulo {
+    color: #6b5344;
+    margin-bottom: 2rem;
+  }
+  .grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .tarjeta {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+  }
+  .tarjeta img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+  .contenido {
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .etiqueta {
+    display: inline-block;
+    align-self: flex-start;
+    background: #f5ebe0;
+    color: #a04020;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+  }
+  h2 {
+    font-size: 1.15rem;
+    color: #3a2318;
+    margin: 0 0 0.4rem;
+  }
+  p {
+    color: #5c493d;
+    font-size: 0.9rem;
+    flex: 1;
+  }
+  .pie {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+  }
+  .precio {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #a04020;
+  }
+  .btn-ver {
+    background: #5c2a1d;
+    color: #fff;
+    text-decoration: none;
+    padding: 0.45rem 0.9rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+  }
+  .btn-ver:hover {
+    background: #a04020;
+  }
+</style>

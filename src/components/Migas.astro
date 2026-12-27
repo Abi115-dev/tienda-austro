@@ -1,0 +1,60 @@
+---
+interface Paso {
+  texto: string;
+  href?: string;
+}
+
+interface Props {
+  pasos?: Paso[];
+}
+
+const { pasos = [] } = Astro.props;
+---
+
+<nav class="migas" aria-label="Migas de pan">
+  <ol>
+    {pasos.map((paso, index) => {
+      const esUltimo = index === pasos.length - 1;
+      return (
+        <li>
+          {esUltimo || !paso.href ? (
+            <span aria-current="page">{paso.texto}</span>
+          ) : (
+            <a href={paso.href}>{paso.texto}</a>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</nav>
+
+<style>
+  .migas {
+    margin: 1rem 0 1.5rem;
+    font-size: 0.9rem;
+  }
+  .migas ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0;
+    margin: 0;
+  }
+  .migas li + li::before {
+    content: "›";
+    margin-right: 0.4rem;
+    color: #8b7355;
+  }
+  .migas a {
+    color: #a04020;
+    text-decoration: none;
+  }
+  .migas a:hover {
+    text-decoration: underline;
+  }
+  .migas span[aria-current="page"] {
+    color: #3a2318;
+    font-weight: 600;
+  }
+</style>

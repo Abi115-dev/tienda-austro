@@ -1,17 +1,112 @@
+---
+import { menuPrincipal } from "../Data/navegacion.js";
+import { categorias } from "../Data/Productos.js";
+---
 
 <footer class="footer">
-  <p>Precios en dólares - IVA 15 % incluido - Envíos dentro de Cuenca</p>
-  <p>© 2026 Tienda Austro - Proyecto académico de Diseño Web - ITSP Sudamericano</p>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Tienda Austro</h4>
+      <p>Artesanías del Austro ecuatoriano hechas a mano.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navegación</h4>
+      <ul>
+        {menuPrincipal.map((item) => (
+          <li>
+            <a href={item.href}>{item.texto}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Categorías</h4>
+      <ul>
+        {categorias.map((cat) => (
+          <li>
+            <a href={`/categoria/${cat.slug}`}>{cat.nombre}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>Precios en dólares - IVA 15 % incluido - Envíos dentro de Cuenca</p>
+    <p>© 2026 Tienda Austro - Proyecto académico de Diseño Web - ITSP Sudamericano</p>
+  </div>
 </footer>
 
 <style>
   .footer {
     background: #302720;
     color: white;
-    text-align: center;
-    padding: 20px 10px;
-    font-size: 12px;
+    padding: 30px 20px 20px;
+    font-size: 13px;
     line-height: 1.8;
     margin-top: 25px;
+  }
+
+  .footer-grid {
+    max-width: 1100px;
+    margin: 0 auto 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    text-align: left;
+  }
+
+  .footer-col h4 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: #f5ebe0;
+  }
+
+  .footer-col p {
+    margin: 0;
+    color: #d7ccc8;
+    font-size: 12px;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .footer-col li {
+    margin-bottom: 4px;
+  }
+
+  .footer-col a {
+    color: #e8ded8;
+    text-decoration: none;
+    font-size: 12px;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover {
+    color: #ff9e80;
+    text-decoration: underline;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-top: 15px;
+    text-align: center;
+    font-size: 12px;
+    color: #d7ccc8;
+  }
+
+  .footer-bottom p {
+    margin: 2px 0;
+  }
+
+  @media (max-width: 600px) {
+    .footer-grid {
+      text-align: center;
+    }
   }
 </style>

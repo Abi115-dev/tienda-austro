@@ -1,0 +1,111 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Migas from "../components/Migas.astro";
+import { menuPrincipal } from "../Data/navegacion.js";
+import { productos, categorias } from "../Data/Productos.js";
+---
+
+<Layout title="Mapa del sitio | Tienda Austro">
+  <main class="contenedor">
+    <Migas
+      pasos={[
+        { texto: "Inicio", href: "/" },
+        { texto: "Mapa del sitio" },
+      ]}
+    />
+
+    <h1>Mapa del sitio</h1>
+    <p class="subtitulo">
+      Encuentra rápidamente cualquier sección, categoría o producto de Tienda Austro.
+    </p>
+
+    <div class="grid-mapa">
+      <section class="bloque">
+        <h2>Páginas principales</h2>
+        <ul>
+          {menuPrincipal.map((item) => (
+            <li>
+              <a href={item.href}>{item.texto}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="bloque">
+        <h2>Categorías</h2>
+        <ul>
+          {categorias.map((cat) => (
+            <li>
+              <a href={`/categoria/${cat.slug}`}>
+                {cat.icono} {cat.nombre}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="bloque">
+        <h2>Todos los productos</h2>
+        <ul>
+          {productos.map((prod) => (
+            <li>
+              <a href={`/producto/${prod.id}`}>
+                {prod.icono} {prod.nombre}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .contenedor {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 3rem;
+  }
+  h1 {
+    color: #3a2318;
+    margin-bottom: 0.3rem;
+  }
+  .subtitulo {
+    color: #6b5344;
+    margin-bottom: 2rem;
+  }
+  .grid-mapa {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .bloque {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.4rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+  }
+  .bloque h2 {
+    color: #5c2a1d;
+    font-size: 1.15rem;
+    margin: 0 0 1rem;
+    border-bottom: 2px solid #f5ebe0;
+    padding-bottom: 0.5rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li {
+    margin-bottom: 0.55rem;
+  }
+  a {
+    color: #3a2318;
+    text-decoration: none;
+  }
+  a:hover {
+    color: #a04020;
+    text-decoration: underline;
+  }
+</style>

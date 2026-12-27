@@ -1,20 +1,27 @@
-
 ---
 const { producto } = Astro.props;
 ---
 
 <article class="tarjeta" data-categoria={producto.categoria}>
-  {producto.imagen ? (
-    <img src={producto.imagen} alt={producto.nombre} />
-  ) : (
-    <div class="imagen-placeholder">
-      <span>{producto.icono}</span>
-    </div>
-  )}
+  <a href={`/producto/${producto.id}`} class="enlace-imagen">
+    {producto.imagen ? (
+      <img src={producto.imagen} alt={producto.nombre} />
+    ) : (
+      <div class="imagen-placeholder">
+        <span>{producto.icono}</span>
+      </div>
+    )}
+  </a>
 
   <div class="contenido">
-    <span class="categoria">{producto.categoria}</span>
-    <h3>{producto.nombre}</h3>
+    <a href={`/categoria/${producto.slugCategoria}`} class="categoria">
+      {producto.categoria}
+    </a>
+    <h3>
+      <a href={`/producto/${producto.id}`} class="enlace-titulo">
+        {producto.nombre}
+      </a>
+    </h3>
     <p>{producto.descripcion}</p>
 
     <div class="pie">
@@ -37,11 +44,17 @@ const { producto } = Astro.props;
     transform: translateY(-4px);
   }
 
+  .enlace-imagen {
+    display: block;
+    text-decoration: none;
+  }
+
   .tarjeta img,
   .imagen-placeholder {
     width: 100%;
     height: 200px;
     object-fit: cover;
+    display: block;
   }
 
   .imagen-placeholder {
@@ -66,12 +79,29 @@ const { producto } = Astro.props;
     padding: 4px 9px;
     border-radius: 20px;
     font-size: 11px;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .categoria:hover {
+    background: #b94c32;
+    color: white;
   }
 
   .contenido h3 {
     font-size: 15px;
     margin: 9px 0 5px;
     color: #302720;
+  }
+
+  .enlace-titulo {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .enlace-titulo:hover {
+    color: #bd4b31;
+    text-decoration: underline;
   }
 
   .contenido p {
@@ -100,5 +130,9 @@ const { producto } = Astro.props;
     border-radius: 20px;
     padding: 8px 15px;
     cursor: pointer;
+  }
+
+  .pie button:hover {
+    background: #963924;
   }
 </style>

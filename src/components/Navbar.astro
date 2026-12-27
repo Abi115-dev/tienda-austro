@@ -1,8 +1,22 @@
+---
+import { menuPrincipal, esActivo } from "../Data/navegacion.js";
 
-<nav class="navbar">
-  <a href="/">Inicio</a>
-  <a href="/productos">Productos</a>
-  <a href="/contacto">Contacto</a>
+const rutaActual = Astro.url.pathname;
+---
+
+<nav class="navbar" aria-label="Menú principal">
+  {menuPrincipal.map((item) => {
+    const activo = esActivo(item.href, rutaActual);
+    return (
+      <a
+        href={item.href}
+        class={activo ? "activo" : ""}
+        aria-current={activo ? "page" : undefined}
+      >
+        {item.texto}
+      </a>
+    );
+  })}
 </nav>
 
 <style>
@@ -21,7 +35,8 @@
     transition: background 0.3s;
   }
 
-  .navbar a:hover {
+  .navbar a:hover,
+  .navbar a.activo {
     background: #ba482f;
   }
 
