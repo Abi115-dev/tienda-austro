@@ -88,6 +88,26 @@ export const productos = [
     imagen: "/img/figura.jpg",
     descripcion: "Pieza decorativa elaborada artesanalmente.",
     icono: "🏺"
+  },
+  {
+    id: 10,
+    nombre: "Poncho de lana de borrego",
+    categoria: "Textiles",
+    slugCategoria: "textiles",
+    precio: "55.00",
+    imagen: "/img/poncho.jpg",
+    descripcion: "Tejido en telar de cintura con tintes naturales de la sierra.",
+    icono: "🧶"
+  },
+  {
+    id: 11,
+    nombre: "Anillo de filigrana de plata",
+    categoria: "Joyería",
+    slugCategoria: "joyeria",
+    precio: "24.00",
+    imagen: "/img/anillo.jpg",
+    descripcion: "Elaborado a mano en plata 950 por maestros joyeros de Chordeleg.",
+    icono: "💍"
   }
 ];
 

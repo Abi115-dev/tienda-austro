@@ -1,0 +1,62 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Migas from "../../components/Migas.astro";
+import { artesanos } from "../../Data/artesanos.js";
+
+export function getStaticPaths() {
+  return artesanos.map((artesano) => ({
+    params: { slug: artesano.slug },
+    props: { artesano }
+  }));
+}
+
+const { artesano } = Astro.props;
+---
+
+<Layout title={`${artesano.nombre} | Tienda Austro`}>
+  <section class="perfil">
+    <Migas
+      pasos={[
+        { texto: "Inicio", href: "/" },
+        { texto: "Artesanos" },
+        { texto: artesano.nombre }
+      ]}
+    />
+
+    <h1>{artesano.nombre}</h1>
+    <p class="especialidad">{artesano.especialidad} · {artesano.ciudad}</p>
+    <p class="descripcion">{artesano.descripcion}</p>
+    <a href="/productos" class="volver">← Volver al catálogo de productos</a>
+  </section>
+</Layout>
+
+<style>
+  .perfil {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 5rem;
+  }
+  h1 {
+    font-size: 2rem;
+    color: #3b2314;
+    margin-bottom: 0.4rem;
+  }
+  .especialidad {
+    color: #963924;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+  .descripcion {
+    color: #4b5563;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+  .volver {
+    color: #963924;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .volver:hover {
+    text-decoration: underline;
+  }
+</style>
